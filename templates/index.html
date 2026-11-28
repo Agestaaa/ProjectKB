@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kontrol Script Python</title>
+    <style>
+        body { font-family: sans-serif; max-width: 500px; margin: 50px auto; padding: 20px; }
+        input, button { padding: 10px; font-size: 16px; width: 100%; box-sizing: border-box; margin-top: 10px; }
+        button { background-color: #007BFF; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+        #kotak-hasil { margin-top: 20px; padding: 15px; background: #f4f4f4; border-left: 4px solid #007BFF; }
+    </style>
+</head>
+<body>
+
+    <h2>Antarmuka Script Python</h2>
+    <input type="text" id="inputTeks" placeholder="Masukkan input untuk Python...">
+    <button onclick="jalankanPython()">Jalankan Script</button>
+
+    <div id="kotak-hasil">Hasil eksekusi akan muncul di sini.</div>
+
+    <script>
+        async function jalankanPython() {
+            const nilaiInput = document.getElementById("inputTeks").value;
+            const kotakHasil = document.getElementById("kotak-hasil");
+            
+            kotakHasil.innerText = "Sedang menjalankan script...";
+
+            // Mengirim data ke route /eksekusi di app.py
+            const respon = await fetch("/eksekusi", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ input_user: nilaiInput })
+            });
+
+            // Mengambil balasan dari Python dan menampilkannya
+            const data = await respon.json();
+            kotakHasil.innerText = data.hasil;
+        }
+    </script>
+
+</body>
+</html>
