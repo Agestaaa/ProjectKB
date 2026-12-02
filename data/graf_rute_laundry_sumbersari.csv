@@ -1,0 +1,475 @@
+node,nama_node,tetangga_node,jarak_node
+N0,Kos Kosan Bu Sus (Outlet),N56,0.22
+N0,Kos Kosan Bu Sus (Outlet),N57,0.14
+N0,Kos Kosan Bu Sus (Outlet),N61,0.36
+N0,Kos Kosan Bu Sus (Outlet),N101,0.08
+N1,Simpang Jl. Mastrip - Sungai Barat,N2,0.53
+N1,Simpang Jl. Mastrip - Sungai Barat,N82,0.14
+N1,Simpang Jl. Mastrip - Sungai Barat,N83,0.63
+N2,Simpang Museum Tembakau Jember,N1,0.53
+N2,Simpang Museum Tembakau Jember,N3,0.24
+N2,Simpang Museum Tembakau Jember,N4,0.46
+N2,Simpang Museum Tembakau Jember,N82,0.35
+N2,Simpang Museum Tembakau Jember,N83,0.1
+N3,Simpang Jl. Mastrip - Gg. 1,N2,0.24
+N3,Simpang Jl. Mastrip - Gg. 1,N4,0.2
+N3,Simpang Jl. Mastrip - Gg. 1,N83,0.2
+N3,Simpang Jl. Mastrip - Gg. 1,N84,0.28
+N4,Simpang Jl. Mastrip - Gg. 2,N2,0.46
+N4,Simpang Jl. Mastrip - Gg. 2,N3,0.2
+N4,Simpang Jl. Mastrip - Gg. 2,N5,0.37
+N4,Simpang Jl. Mastrip - Gg. 2,N83,0.39
+N4,Simpang Jl. Mastrip - Gg. 2,N84,0.1
+N5,Simpang Jl. Batu Raden 1,N4,0.37
+N5,Simpang Jl. Batu Raden 1,N6,0.3
+N5,Simpang Jl. Batu Raden 1,N84,0.33
+N5,Simpang Jl. Batu Raden 1,N85,0.26
+N6,Simpang Jl. Baturaden Selatan,N5,0.3
+N6,Simpang Jl. Baturaden Selatan,N7,0.35
+N6,Simpang Jl. Baturaden Selatan,N85,0.1
+N6,Simpang Jl. Baturaden Selatan,N86,0.46
+N7,Simpang Brise Cafe & Carwash (Jl. Mastrip),N6,0.35
+N7,Simpang Brise Cafe & Carwash (Jl. Mastrip),N8,0.34
+N7,Simpang Brise Cafe & Carwash (Jl. Mastrip),N85,0.46
+N7,Simpang Brise Cafe & Carwash (Jl. Mastrip),N86,0.1
+N8,Simpang Jl. Mastrip Tengah,N7,0.34
+N8,Simpang Jl. Mastrip Tengah,N9,0.32
+N8,Simpang Jl. Mastrip Tengah,N86,0.29
+N8,Simpang Jl. Mastrip Tengah,N90,0.58
+N9,Simpang Jl. Mastrip - Jl. Kaliurang,N8,0.32
+N9,Simpang Jl. Mastrip - Jl. Kaliurang,N10,0.47
+N9,Simpang Jl. Mastrip - Jl. Kaliurang,N13,0.46
+N9,Simpang Jl. Mastrip - Jl. Kaliurang,N87,0.36
+N9,Simpang Jl. Mastrip - Jl. Kaliurang,N90,0.42
+N10,Simpang Jl. Kaliurang Tengah,N9,0.47
+N10,Simpang Jl. Kaliurang Tengah,N12,0.49
+N10,Simpang Jl. Kaliurang Tengah,N87,0.14
+N10,Simpang Jl. Kaliurang Tengah,N89,0.63
+N11,Simpang Jl. Kaliurang - Jl. Koptu Berlian,N12,0.44
+N11,Simpang Jl. Kaliurang - Jl. Koptu Berlian,N88,0.13
+N11,Simpang Jl. Kaliurang - Jl. Koptu Berlian,N89,0.61
+N12,Simpang Tiara Jember Park Waterboom,N10,0.49
+N12,Simpang Tiara Jember Park Waterboom,N11,0.44
+N12,Simpang Tiara Jember Park Waterboom,N20,0.45
+N12,Simpang Tiara Jember Park Waterboom,N21,0.55
+N12,Simpang Tiara Jember Park Waterboom,N88,0.38
+N12,Simpang Tiara Jember Park Waterboom,N89,0.14
+N13,Simpang Nayyara Project (Mastrip),N9,0.46
+N13,Simpang Nayyara Project (Mastrip),N14,0.23
+N13,Simpang Nayyara Project (Mastrip),N17,0.32
+N13,Simpang Nayyara Project (Mastrip),N90,0.1
+N13,Simpang Nayyara Project (Mastrip),N91,0.29
+N14,Simpang Blok D - Blok E (Timur Kampus),N13,0.23
+N14,Simpang Blok D - Blok E (Timur Kampus),N15,0.21
+N14,Simpang Blok D - Blok E (Timur Kampus),N16,0.33
+N14,Simpang Blok D - Blok E (Timur Kampus),N17,0.21
+N14,Simpang Blok D - Blok E (Timur Kampus),N18,0.41
+N14,Simpang Blok D - Blok E (Timur Kampus),N90,0.22
+N14,Simpang Blok D - Blok E (Timur Kampus),N91,0.1
+N15,Simpang Blok F - Blok U-G,N14,0.21
+N15,Simpang Blok F - Blok U-G,N16,0.19
+N15,Simpang Blok F - Blok U-G,N17,0.28
+N15,Simpang Blok F - Blok U-G,N91,0.13
+N16,Simpang Blok R,N14,0.33
+N16,Simpang Blok R,N15,0.19
+N16,Simpang Blok R,N17,0.47
+N16,Simpang Blok R,N91,0.29
+N17,Simpang Blok FF (Utara JETOS),N13,0.32
+N17,Simpang Blok FF (Utara JETOS),N14,0.21
+N17,Simpang Blok FF (Utara JETOS),N15,0.28
+N17,Simpang Blok FF (Utara JETOS),N16,0.47
+N17,Simpang Blok FF (Utara JETOS),N18,0.29
+N17,Simpang Blok FF (Utara JETOS),N63,0.46
+N17,Simpang Blok FF (Utara JETOS),N91,0.18
+N17,Simpang Blok FF (Utara JETOS),N104,0.25
+N18,Simpang Jember Town Square (JETOS),N14,0.41
+N18,Simpang Jember Town Square (JETOS),N17,0.29
+N18,Simpang Jember Town Square (JETOS),N19,0.41
+N18,Simpang Jember Town Square (JETOS),N104,0.22
+N19,Simpang Jl. Istana Tidar,N18,0.41
+N19,Simpang Jl. Istana Tidar,N20,0.4
+N19,Simpang Jl. Istana Tidar,N89,0.55
+N19,Simpang Jl. Istana Tidar,N104,0.58
+N20,Simpang Jl. Tidar Utara (Batas Timur),N12,0.45
+N20,Simpang Jl. Tidar Utara (Batas Timur),N19,0.4
+N20,Simpang Jl. Tidar Utara (Batas Timur),N21,0.39
+N20,Simpang Jl. Tidar Utara (Batas Timur),N89,0.3
+N21,Simpang Batas Timur Tiara Park Selatan,N12,0.55
+N21,Simpang Batas Timur Tiara Park Selatan,N20,0.39
+N21,Simpang Batas Timur Tiara Park Selatan,N89,0.46
+N22,Simpang Gg. Citra Utara,N23,0.32
+N22,Simpang Gg. Citra Utara,N24,0.4
+N22,Simpang Gg. Citra Utara,N84,0.46
+N22,Simpang Gg. Citra Utara,N92,0.25
+N23,Simpang Gg. Citra - Jl. Kalimantan 1,N22,0.32
+N23,Simpang Gg. Citra - Jl. Kalimantan 1,N24,0.37
+N23,Simpang Gg. Citra - Jl. Kalimantan 1,N25,0.52
+N23,Simpang Gg. Citra - Jl. Kalimantan 1,N28,0.26
+N23,Simpang Gg. Citra - Jl. Kalimantan 1,N92,0.21
+N23,Simpang Gg. Citra - Jl. Kalimantan 1,N94,0.36
+N24,Simpang Agrotechno Park UNEJ,N22,0.4
+N24,Simpang Agrotechno Park UNEJ,N23,0.37
+N24,Simpang Agrotechno Park UNEJ,N29,0.47
+N24,Simpang Agrotechno Park UNEJ,N92,0.21
+N25,Simpang Cabang Dinas Pendidikan (Kalimantan),N23,0.52
+N25,Simpang Cabang Dinas Pendidikan (Kalimantan),N26,0.23
+N25,Simpang Cabang Dinas Pendidikan (Kalimantan),N27,0.37
+N25,Simpang Cabang Dinas Pendidikan (Kalimantan),N93,0.26
+N26,Simpang Wizzmie Jember (Jl. Kalimantan),N25,0.23
+N26,Simpang Wizzmie Jember (Jl. Kalimantan),N27,0.33
+N26,Simpang Wizzmie Jember (Jl. Kalimantan),N31,0.46
+N26,Simpang Wizzmie Jember (Jl. Kalimantan),N93,0.1
+N27,Simpang Gerbang Utama UNEJ (Kalimantan),N25,0.37
+N27,Simpang Gerbang Utama UNEJ (Kalimantan),N26,0.33
+N27,Simpang Gerbang Utama UNEJ (Kalimantan),N28,0.25
+N27,Simpang Gerbang Utama UNEJ (Kalimantan),N93,0.23
+N27,Simpang Gerbang Utama UNEJ (Kalimantan),N94,0.21
+N28,Simpang Masjid Al Hikmah UNEJ,N23,0.26
+N28,Simpang Masjid Al Hikmah UNEJ,N27,0.25
+N28,Simpang Masjid Al Hikmah UNEJ,N29,0.31
+N28,Simpang Masjid Al Hikmah UNEJ,N94,0.1
+N29,Simpang Bundaran Kampus UNEJ,N24,0.47
+N29,Simpang Bundaran Kampus UNEJ,N28,0.31
+N29,Simpang Bundaran Kampus UNEJ,N30,0.31
+N29,Simpang Bundaran Kampus UNEJ,N56,0.43
+N29,Simpang Bundaran Kampus UNEJ,N94,0.33
+N29,Simpang Bundaran Kampus UNEJ,N95,0.34
+N30,Simpang Fakultas Ilmu Sosial dan Ilmu Politik (FISIP),N29,0.31
+N30,Simpang Fakultas Ilmu Sosial dan Ilmu Politik (FISIP),N57,0.33
+N30,Simpang Fakultas Ilmu Sosial dan Ilmu Politik (FISIP),N58,0.32
+N30,Simpang Fakultas Ilmu Sosial dan Ilmu Politik (FISIP),N95,0.1
+N31,Simpang Jl. Kalimantan Tengah,N26,0.46
+N31,Simpang Jl. Kalimantan Tengah,N34,0.42
+N31,Simpang Jl. Kalimantan Tengah,N37,0.28
+N31,Simpang Jl. Kalimantan Tengah,N38,0.32
+N31,Simpang Jl. Kalimantan Tengah,N97,0.35
+N31,Simpang Jl. Kalimantan Tengah,N98,0.33
+N32,Simpang Jl. Kalimantan - Jl. Jawa,N38,0.25
+N32,Simpang Jl. Kalimantan - Jl. Jawa,N58,0.39
+N32,Simpang Jl. Kalimantan - Jl. Jawa,N59,0.33
+N32,Simpang Jl. Kalimantan - Jl. Jawa,N102,0.42
+N33,Simpang Jl. Brantas Utara,N96,0.2
+N34,Simpang Jl. Brantas - Gg. 14,N31,0.42
+N34,Simpang Jl. Brantas - Gg. 14,N35,0.32
+N34,Simpang Jl. Brantas - Gg. 14,N37,0.4
+N34,Simpang Jl. Brantas - Gg. 14,N96,0.55
+N34,Simpang Jl. Brantas - Gg. 14,N97,0.1
+N35,Simpang Jl. Brantas - Gg. 18,N34,0.32
+N35,Simpang Jl. Brantas - Gg. 18,N36,0.26
+N35,Simpang Jl. Brantas - Gg. 18,N37,0.26
+N35,Simpang Jl. Brantas - Gg. 18,N97,0.29
+N35,Simpang Jl. Brantas - Gg. 18,N98,0.22
+N36,Simpang Jl. Bengawan Solo Barat (Sungai),N35,0.26
+N36,Simpang Jl. Bengawan Solo Barat (Sungai),N39,0.41
+N36,Simpang Jl. Bengawan Solo Barat (Sungai),N97,0.46
+N36,Simpang Jl. Bengawan Solo Barat (Sungai),N98,0.46
+N37,Simpang Grand Cafe Jember (Bengawan Solo),N31,0.28
+N37,Simpang Grand Cafe Jember (Bengawan Solo),N34,0.4
+N37,Simpang Grand Cafe Jember (Bengawan Solo),N35,0.26
+N37,Simpang Grand Cafe Jember (Bengawan Solo),N38,0.23
+N37,Simpang Grand Cafe Jember (Bengawan Solo),N39,0.31
+N37,Simpang Grand Cafe Jember (Bengawan Solo),N98,0.1
+N38,Simpang Bebek Galak 88 (Bengawan Solo),N31,0.32
+N38,Simpang Bebek Galak 88 (Bengawan Solo),N32,0.25
+N38,Simpang Bebek Galak 88 (Bengawan Solo),N37,0.23
+N38,Simpang Bebek Galak 88 (Bengawan Solo),N98,0.26
+N39,Simpang Perasa Coffee & Eatery,N36,0.41
+N39,Simpang Perasa Coffee & Eatery,N37,0.31
+N39,Simpang Perasa Coffee & Eatery,N40,0.23
+N39,Simpang Perasa Coffee & Eatery,N41,0.18
+N39,Simpang Perasa Coffee & Eatery,N98,0.21
+N40,Simpang Salon KITA Sumbersari,N39,0.23
+N40,Simpang Salon KITA Sumbersari,N41,0.17
+N40,Simpang Salon KITA Sumbersari,N42,0.17
+N40,Simpang Salon KITA Sumbersari,N99,0.1
+N41,Simpang Jl. Nias Utara (Nias II),N39,0.18
+N41,Simpang Jl. Nias Utara (Nias II),N40,0.17
+N41,Simpang Jl. Nias Utara (Nias II),N42,0.23
+N41,Simpang Jl. Nias Utara (Nias II),N99,0.27
+N42,Simpang Jl. Nias Tengah,N40,0.17
+N42,Simpang Jl. Nias Tengah,N41,0.23
+N42,Simpang Jl. Nias Tengah,N43,0.21
+N42,Simpang Jl. Nias Tengah,N60,0.39
+N42,Simpang Jl. Nias Tengah,N99,0.21
+N42,Simpang Jl. Nias Tengah,N100,0.13
+N43,Simpang Jl. Nias III,N42,0.21
+N43,Simpang Jl. Nias III,N46,0.27
+N43,Simpang Jl. Nias III,N67,0.52
+N43,Simpang Jl. Nias III,N99,0.28
+N43,Simpang Jl. Nias III,N100,0.1
+N44,Simpang Jl. Sumatra - Sungai Barat,N45,0.2
+N44,Simpang Jl. Sumatra - Sungai Barat,N46,0.31
+N44,Simpang Jl. Sumatra - Sungai Barat,N99,0.34
+N44,Simpang Jl. Sumatra - Sungai Barat,N106,0.29
+N45,Simpang Jl. Sumatra VI,N44,0.2
+N45,Simpang Jl. Sumatra VI,N46,0.24
+N45,Simpang Jl. Sumatra VI,N47,0.29
+N45,Simpang Jl. Sumatra VI,N48,0.46
+N45,Simpang Jl. Sumatra VI,N106,0.15
+N46,Simpang Jl. Sumatra V,N43,0.27
+N46,Simpang Jl. Sumatra V,N44,0.31
+N46,Simpang Jl. Sumatra V,N45,0.24
+N46,Simpang Jl. Sumatra V,N47,0.2
+N46,Simpang Jl. Sumatra V,N106,0.2
+N47,Simpang Jl. Sumatra VII,N45,0.29
+N47,Simpang Jl. Sumatra VII,N46,0.2
+N47,Simpang Jl. Sumatra VII,N48,0.3
+N47,Simpang Jl. Sumatra VII,N106,0.18
+N48,Simpang Jl. Sumatra Tengah,N45,0.46
+N48,Simpang Jl. Sumatra Tengah,N47,0.3
+N48,Simpang Jl. Sumatra Tengah,N49,0.31
+N48,Simpang Jl. Sumatra Tengah,N106,0.36
+N49,Simpang Gg. XIII (Sumatra Selatan),N48,0.31
+N49,Simpang Gg. XIII (Sumatra Selatan),N50,0.41
+N49,Simpang Gg. XIII (Sumatra Selatan),N52,0.31
+N49,Simpang Gg. XIII (Sumatra Selatan),N107,0.37
+N49,Simpang Gg. XIII (Sumatra Selatan),N108,0.42
+N50,Simpang Gerbang Kecamatan Sumbersari (Jl. Madura),N49,0.41
+N50,Simpang Gerbang Kecamatan Sumbersari (Jl. Madura),N51,0.28
+N50,Simpang Gerbang Kecamatan Sumbersari (Jl. Madura),N52,0.55
+N50,Simpang Gerbang Kecamatan Sumbersari (Jl. Madura),N107,0.15
+N51,Simpang Jl. Madura - Gg. 5,N50,0.28
+N51,Simpang Jl. Madura - Gg. 5,N52,0.38
+N51,Simpang Jl. Madura - Gg. 5,N53,0.42
+N51,Simpang Jl. Madura - Gg. 5,N107,0.14
+N51,Simpang Jl. Madura - Gg. 5,N108,0.34
+N52,Simpang Jl. Perumahan Giri Batu - Gg. 1,N49,0.31
+N52,Simpang Jl. Perumahan Giri Batu - Gg. 1,N50,0.55
+N52,Simpang Jl. Perumahan Giri Batu - Gg. 1,N51,0.38
+N52,Simpang Jl. Perumahan Giri Batu - Gg. 1,N53,0.17
+N52,Simpang Jl. Perumahan Giri Batu - Gg. 1,N54,0.52
+N52,Simpang Jl. Perumahan Giri Batu - Gg. 1,N108,0.1
+N53,Simpang Blok A - Giri Batu,N51,0.42
+N53,Simpang Blok A - Giri Batu,N52,0.17
+N53,Simpang Blok A - Giri Batu,N54,0.32
+N53,Simpang Blok A - Giri Batu,N55,0.6
+N53,Simpang Blok A - Giri Batu,N108,0.1
+N54,Simpang Blok B-BB (Jl. Madura Tengah),N52,0.52
+N54,Simpang Blok B-BB (Jl. Madura Tengah),N53,0.32
+N54,Simpang Blok B-BB (Jl. Madura Tengah),N55,0.26
+N54,Simpang Blok B-BB (Jl. Madura Tengah),N71,0.65
+N54,Simpang Blok B-BB (Jl. Madura Tengah),N76,0.68
+N54,Simpang Blok B-BB (Jl. Madura Tengah),N108,0.39
+N55,Simpang Blok FF Selatan (Utara Namu Coffee),N53,0.6
+N55,Simpang Blok FF Selatan (Utara Namu Coffee),N54,0.26
+N55,Simpang Blok FF Selatan (Utara Namu Coffee),N71,0.64
+N55,Simpang Blok FF Selatan (Utara Namu Coffee),N76,0.38
+N56,Simpang Jl. Jawa 7 Utara,N0,0.22
+N56,Simpang Jl. Jawa 7 Utara,N29,0.43
+N56,Simpang Jl. Jawa 7 Utara,N57,0.35
+N56,Simpang Jl. Jawa 7 Utara,N101,0.29
+N57,Simpang Jl. Jawa 7 Tengah,N0,0.14
+N57,Simpang Jl. Jawa 7 Tengah,N30,0.33
+N57,Simpang Jl. Jawa 7 Tengah,N56,0.35
+N57,Simpang Jl. Jawa 7 Tengah,N61,0.31
+N57,Simpang Jl. Jawa 7 Tengah,N101,0.1
+N58,Simpang Jl. Jawa - Jl. Jawa VI,N30,0.32
+N58,Simpang Jl. Jawa - Jl. Jawa VI,N32,0.39
+N58,Simpang Jl. Jawa - Jl. Jawa VI,N59,0.28
+N58,Simpang Jl. Jawa - Jl. Jawa VI,N95,0.41
+N58,Simpang Jl. Jawa - Jl. Jawa VI,N102,0.1
+N59,Simpang Jl. Jawa 2B,N32,0.33
+N59,Simpang Jl. Jawa 2B,N58,0.28
+N59,Simpang Jl. Jawa 2B,N60,0.32
+N59,Simpang Jl. Jawa 2B,N102,0.2
+N60,Simpang Jl. Jawa II G,N42,0.39
+N60,Simpang Jl. Jawa II G,N59,0.32
+N60,Simpang Jl. Jawa II G,N67,0.43
+N60,Simpang Jl. Jawa II G,N100,0.41
+N61,Simpang Heat Wave Resto (Jl. Jawa),N0,0.36
+N61,Simpang Heat Wave Resto (Jl. Jawa),N57,0.31
+N61,Simpang Heat Wave Resto (Jl. Jawa),N62,0.3
+N61,Simpang Heat Wave Resto (Jl. Jawa),N101,0.32
+N61,Simpang Heat Wave Resto (Jl. Jawa),N103,0.31
+N62,Simpang Kantorpos Jember Sumbersari,N61,0.3
+N62,Simpang Kantorpos Jember Sumbersari,N63,0.45
+N62,Simpang Kantorpos Jember Sumbersari,N64,0.32
+N62,Simpang Kantorpos Jember Sumbersari,N103,0.1
+N63,Simpang Grand Valonia (Jl. Karimata),N17,0.46
+N63,Simpang Grand Valonia (Jl. Karimata),N62,0.45
+N63,Simpang Grand Valonia (Jl. Karimata),N64,0.38
+N63,Simpang Grand Valonia (Jl. Karimata),N65,0.43
+N63,Simpang Grand Valonia (Jl. Karimata),N104,0.27
+N64,Simpang Jl. Karimata - Gg. III,N62,0.32
+N64,Simpang Jl. Karimata - Gg. III,N63,0.38
+N64,Simpang Jl. Karimata - Gg. III,N65,0.41
+N64,Simpang Jl. Karimata - Gg. III,N103,0.36
+N65,Simpang Gg. Paving (Tengah Timur),N63,0.43
+N65,Simpang Gg. Paving (Tengah Timur),N64,0.41
+N65,Simpang Gg. Paving (Tengah Timur),N66,0.39
+N65,Simpang Gg. Paving (Tengah Timur),N105,0.2
+N66,Simpang Contact Coffee & Eatery (Batas Timur),N65,0.39
+N66,Simpang Contact Coffee & Eatery (Batas Timur),N105,0.19
+N67,Simpang Blok F - Blok B (Barat Kelurahan),N43,0.52
+N67,Simpang Blok F - Blok B (Barat Kelurahan),N60,0.43
+N67,Simpang Blok F - Blok B (Barat Kelurahan),N71,0.49
+N67,Simpang Blok F - Blok B (Barat Kelurahan),N100,0.52
+N68,Simpang Kantor Kelurahan Sumbersari,N69,0.34
+N68,Simpang Kantor Kelurahan Sumbersari,N70,0.56
+N68,Simpang Kantor Kelurahan Sumbersari,N103,0.62
+N68,Simpang Kantor Kelurahan Sumbersari,N109,0.45
+N69,Simpang Kober Mie Jember - Karimata,N68,0.34
+N69,Simpang Kober Mie Jember - Karimata,N70,0.28
+N69,Simpang Kober Mie Jember - Karimata,N74,0.52
+N69,Simpang Kober Mie Jember - Karimata,N109,0.17
+N70,Simpang Universitas Muhammadiyah Jember,N68,0.56
+N70,Simpang Universitas Muhammadiyah Jember,N69,0.28
+N70,Simpang Universitas Muhammadiyah Jember,N72,0.28
+N70,Simpang Universitas Muhammadiyah Jember,N74,0.38
+N70,Simpang Universitas Muhammadiyah Jember,N109,0.1
+N70,Simpang Universitas Muhammadiyah Jember,N110,0.38
+N71,Simpang Blok EE / E-EE,N54,0.65
+N71,Simpang Blok EE / E-EE,N55,0.64
+N71,Simpang Blok EE / E-EE,N67,0.49
+N71,Simpang Blok EE / E-EE,N72,0.57
+N71,Simpang Blok EE / E-EE,N110,0.52
+N72,Simpang Hotel Fortunagrande,N70,0.28
+N72,Simpang Hotel Fortunagrande,N71,0.57
+N72,Simpang Hotel Fortunagrande,N73,0.19
+N72,Simpang Hotel Fortunagrande,N74,0.34
+N72,Simpang Hotel Fortunagrande,N110,0.1
+N73,Simpang Royal Hotel n Resto Jember,N72,0.19
+N73,Simpang Royal Hotel n Resto Jember,N74,0.29
+N73,Simpang Royal Hotel n Resto Jember,N75,0.26
+N73,Simpang Royal Hotel n Resto Jember,N77,0.57
+N73,Simpang Royal Hotel n Resto Jember,N110,0.17
+N74,Simpang Jl. Kawi - Gg. Sofa,N69,0.52
+N74,Simpang Jl. Kawi - Gg. Sofa,N70,0.38
+N74,Simpang Jl. Kawi - Gg. Sofa,N72,0.34
+N74,Simpang Jl. Kawi - Gg. Sofa,N73,0.29
+N74,Simpang Jl. Kawi - Gg. Sofa,N75,0.33
+N75,Simpang Jl. Rotawu - Jl. Merapi,N73,0.26
+N75,Simpang Jl. Rotawu - Jl. Merapi,N74,0.33
+N75,Simpang Jl. Rotawu - Jl. Merapi,N76,0.61
+N75,Simpang Jl. Rotawu - Jl. Merapi,N77,0.31
+N75,Simpang Jl. Rotawu - Jl. Merapi,N78,0.46
+N75,Simpang Jl. Rotawu - Jl. Merapi,N110,0.44
+N76,Simpang Namu Coffee and Eatery (Jl. Madura),N54,0.68
+N76,Simpang Namu Coffee and Eatery (Jl. Madura),N55,0.38
+N76,Simpang Namu Coffee and Eatery (Jl. Madura),N75,0.61
+N76,Simpang Namu Coffee and Eatery (Jl. Madura),N77,0.61
+N77,Simpang Jl. Ijen - Jl. Kelud,N73,0.57
+N77,Simpang Jl. Ijen - Jl. Kelud,N75,0.31
+N77,Simpang Jl. Ijen - Jl. Kelud,N76,0.61
+N77,Simpang Jl. Ijen - Jl. Kelud,N78,0.45
+N77,Simpang Jl. Ijen - Jl. Kelud,N79,0.46
+N78,Simpang Balai Serba Guna,N75,0.46
+N78,Simpang Balai Serba Guna,N77,0.45
+N78,Simpang Balai Serba Guna,N80,0.5
+N78,Simpang Balai Serba Guna,N111,0.4
+N79,Simpang Millenium Home Centre (Batas Selatan),N77,0.46
+N80,Simpang Blok A - Blok B-C (Pojok Tenggara),N78,0.5
+N80,Simpang Blok A - Blok B-C (Pojok Tenggara),N81,0.35
+N80,Simpang Blok A - Blok B-C (Pojok Tenggara),N111,0.14
+N81,Simpang Blok K - Blok L - Blok P-1 (Batas Tenggara),N80,0.35
+N81,Simpang Blok K - Blok L - Blok P-1 (Batas Tenggara),N111,0.44
+N82,Kos Putri Jl. Mastrip Barat (Pojok Barat Laut),N1,0.14
+N82,Kos Putri Jl. Mastrip Barat (Pojok Barat Laut),N2,0.35
+N83,Kos Putra Dekat Museum Tembakau,N1,0.63
+N83,Kos Putra Dekat Museum Tembakau,N2,0.1
+N83,Kos Putra Dekat Museum Tembakau,N3,0.2
+N83,Kos Putra Dekat Museum Tembakau,N4,0.39
+N84,Kos Mahasiswa Jl. Mastrip Gg. 2,N3,0.28
+N84,Kos Mahasiswa Jl. Mastrip Gg. 2,N4,0.1
+N84,Kos Mahasiswa Jl. Mastrip Gg. 2,N5,0.33
+N84,Kos Mahasiswa Jl. Mastrip Gg. 2,N22,0.46
+N85,Kos Putra Jl. Baturaden (Pojok Utara),N5,0.26
+N85,Kos Putra Jl. Baturaden (Pojok Utara),N6,0.1
+N85,Kos Putra Jl. Baturaden (Pojok Utara),N7,0.46
+N86,Kos Putri Dekat Brise Cafe Mastrip,N6,0.46
+N86,Kos Putri Dekat Brise Cafe Mastrip,N7,0.1
+N86,Kos Putri Dekat Brise Cafe Mastrip,N8,0.29
+N87,Kos Putra Jl. Kaliurang Utara,N9,0.36
+N87,Kos Putra Jl. Kaliurang Utara,N10,0.14
+N88,Kos Putri Jl. Kaliurang - Koptu Berlian (Pojok Timur Laut),N11,0.13
+N88,Kos Putri Jl. Kaliurang - Koptu Berlian (Pojok Timur Laut),N12,0.38
+N89,Kos Mahasiswa Dekat Tiara Park Waterboom,N10,0.63
+N89,Kos Mahasiswa Dekat Tiara Park Waterboom,N11,0.61
+N89,Kos Mahasiswa Dekat Tiara Park Waterboom,N12,0.14
+N89,Kos Mahasiswa Dekat Tiara Park Waterboom,N19,0.55
+N89,Kos Mahasiswa Dekat Tiara Park Waterboom,N20,0.3
+N89,Kos Mahasiswa Dekat Tiara Park Waterboom,N21,0.46
+N90,Kos Putra Blok C / Nayyara Project,N8,0.58
+N90,Kos Putra Blok C / Nayyara Project,N9,0.42
+N90,Kos Putra Blok C / Nayyara Project,N13,0.1
+N90,Kos Putra Blok C / Nayyara Project,N14,0.22
+N91,Kos Putri Blok D - Blok E,N13,0.29
+N91,Kos Putri Blok D - Blok E,N14,0.1
+N91,Kos Putri Blok D - Blok E,N15,0.13
+N91,Kos Putri Blok D - Blok E,N16,0.29
+N91,Kos Putri Blok D - Blok E,N17,0.18
+N92,Kos Putra Gg. Citra (Dekat Agrotechno Park),N22,0.25
+N92,Kos Putra Gg. Citra (Dekat Agrotechno Park),N23,0.21
+N92,Kos Putra Gg. Citra (Dekat Agrotechno Park),N24,0.21
+N93,Kos Putri Dekat Wizzmie Jl. Kalimantan,N25,0.26
+N93,Kos Putri Dekat Wizzmie Jl. Kalimantan,N26,0.1
+N93,Kos Putri Dekat Wizzmie Jl. Kalimantan,N27,0.23
+N94,Kos Mahasiswa Belakang Masjid Al Hikmah UNEJ,N23,0.36
+N94,Kos Mahasiswa Belakang Masjid Al Hikmah UNEJ,N27,0.21
+N94,Kos Mahasiswa Belakang Masjid Al Hikmah UNEJ,N28,0.1
+N94,Kos Mahasiswa Belakang Masjid Al Hikmah UNEJ,N29,0.33
+N95,Kos Putra Dekat FISIP UNEJ,N29,0.34
+N95,Kos Putra Dekat FISIP UNEJ,N30,0.1
+N95,Kos Putra Dekat FISIP UNEJ,N58,0.41
+N96,Kos Putri Jl. Brantas Utara (Pojok Barat),N33,0.2
+N96,Kos Putri Jl. Brantas Utara (Pojok Barat),N34,0.55
+N97,Kos Putra Jl. Brantas Gg. 14,N31,0.35
+N97,Kos Putra Jl. Brantas Gg. 14,N34,0.1
+N97,Kos Putra Jl. Brantas Gg. 14,N35,0.29
+N97,Kos Putra Jl. Brantas Gg. 14,N36,0.46
+N98,Kos Putri Jl. Bengawan Solo (Dekat Grand Cafe),N31,0.33
+N98,Kos Putri Jl. Bengawan Solo (Dekat Grand Cafe),N35,0.22
+N98,Kos Putri Jl. Bengawan Solo (Dekat Grand Cafe),N36,0.46
+N98,Kos Putri Jl. Bengawan Solo (Dekat Grand Cafe),N37,0.1
+N98,Kos Putri Jl. Bengawan Solo (Dekat Grand Cafe),N38,0.26
+N98,Kos Putri Jl. Bengawan Solo (Dekat Grand Cafe),N39,0.21
+N99,Kos Putra Belakang Salon KITA,N40,0.1
+N99,Kos Putra Belakang Salon KITA,N41,0.27
+N99,Kos Putra Belakang Salon KITA,N42,0.21
+N99,Kos Putra Belakang Salon KITA,N43,0.28
+N99,Kos Putra Belakang Salon KITA,N44,0.34
+N100,Kos Putri Jl. Nias III,N42,0.13
+N100,Kos Putri Jl. Nias III,N43,0.1
+N100,Kos Putri Jl. Nias III,N60,0.41
+N100,Kos Putri Jl. Nias III,N67,0.52
+N101,Kos Putra Jl. Jawa 7 (Dekat Kos Bu Sus),N0,0.08
+N101,Kos Putra Jl. Jawa 7 (Dekat Kos Bu Sus),N56,0.29
+N101,Kos Putra Jl. Jawa 7 (Dekat Kos Bu Sus),N57,0.1
+N101,Kos Putra Jl. Jawa 7 (Dekat Kos Bu Sus),N61,0.32
+N102,Kos Putri Jl. Jawa VI,N32,0.42
+N102,Kos Putri Jl. Jawa VI,N58,0.1
+N102,Kos Putri Jl. Jawa VI,N59,0.2
+N103,Kos Putra Belakang Kantorpos Sumbersari,N61,0.31
+N103,Kos Putra Belakang Kantorpos Sumbersari,N62,0.1
+N103,Kos Putra Belakang Kantorpos Sumbersari,N64,0.36
+N103,Kos Putra Belakang Kantorpos Sumbersari,N68,0.62
+N104,Kos Putri Dekat JETOS / Grand Valonia,N17,0.25
+N104,Kos Putri Dekat JETOS / Grand Valonia,N18,0.22
+N104,Kos Putri Dekat JETOS / Grand Valonia,N19,0.58
+N104,Kos Putri Dekat JETOS / Grand Valonia,N63,0.27
+N105,Kos Putra Gg. Paving (Dekat Contact Coffee),N65,0.2
+N105,Kos Putra Gg. Paving (Dekat Contact Coffee),N66,0.19
+N106,Kos Putri Jl. Sumatra VI (Barat Daya),N44,0.29
+N106,Kos Putri Jl. Sumatra VI (Barat Daya),N45,0.15
+N106,Kos Putri Jl. Sumatra VI (Barat Daya),N46,0.2
+N106,Kos Putri Jl. Sumatra VI (Barat Daya),N47,0.18
+N106,Kos Putri Jl. Sumatra VI (Barat Daya),N48,0.36
+N107,Kos Putra Jl. Madura (Pojok Barat Daya),N49,0.37
+N107,Kos Putra Jl. Madura (Pojok Barat Daya),N50,0.15
+N107,Kos Putra Jl. Madura (Pojok Barat Daya),N51,0.14
+N108,Kos Putri Perumahan Giri Batu,N49,0.42
+N108,Kos Putri Perumahan Giri Batu,N51,0.34
+N108,Kos Putri Perumahan Giri Batu,N52,0.1
+N108,Kos Putri Perumahan Giri Batu,N53,0.1
+N108,Kos Putri Perumahan Giri Batu,N54,0.39
+N109,Kos Putra Dekat Unmuh / Kober Mie,N68,0.45
+N109,Kos Putra Dekat Unmuh / Kober Mie,N69,0.17
+N109,Kos Putra Dekat Unmuh / Kober Mie,N70,0.1
+N110,Kos Putri Belakang Hotel Fortunagrande,N70,0.38
+N110,Kos Putri Belakang Hotel Fortunagrande,N71,0.52
+N110,Kos Putri Belakang Hotel Fortunagrande,N72,0.1
+N110,Kos Putri Belakang Hotel Fortunagrande,N73,0.17
+N110,Kos Putri Belakang Hotel Fortunagrande,N75,0.44
+N111,Kos Putra Blok B-C / Balai Serba Guna (Pojok Tenggara),N78,0.4
+N111,Kos Putra Blok B-C / Balai Serba Guna (Pojok Tenggara),N80,0.14
+N111,Kos Putra Blok B-C / Balai Serba Guna (Pojok Tenggara),N81,0.44

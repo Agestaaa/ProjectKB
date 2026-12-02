@@ -1,43 +1,729 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <title>Kontrol Script Python</title>
-    <style>
-        body { font-family: sans-serif; max-width: 500px; margin: 50px auto; padding: 20px; }
-        input, button { padding: 10px; font-size: 16px; width: 100%; box-sizing: border-box; margin-top: 10px; }
-        button { background-color: #007BFF; color: white; border: none; cursor: pointer; }
-        button:hover { background-color: #0056b3; }
-        #kotak-hasil { margin-top: 20px; padding: 15px; background: #f4f4f4; border-left: 4px solid #007BFF; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Optimasi Rute Pickup Laundry — A* & TSP</title>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --accent: #059669;
+      --accent-soft: #ecfdf5;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 18px 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
+    }
+
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .topbar h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .topbar p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .badge-algo {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Main Split Layout: Kiri Input, Kanan Hasil */
+    .main-container {
+      max-width: 1360px;
+      margin: 22px auto;
+      padding: 0 20px 32px;
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .panel-header h2 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .panel-body {
+      padding: 18px 20px;
+    }
+
+    /* Kotak Info Outlet Awal (N0) */
+    .outlet-box {
+      background: var(--accent-soft);
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .outlet-tag {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .outlet-text small {
+      display: block;
+      font-size: 0.75rem;
+      color: #065f46;
+      font-weight: 600;
+    }
+
+    .outlet-text span {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #064e3b;
+    }
+
+    /* Search & Quick Actions */
+    .search-box {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      transition: border-color 0.2s;
+    }
+
+    .search-box:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .quick-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-ghost:hover {
+      background: #e2e8f0;
+    }
+
+    .selected-counter {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Daftar Checkbox Pelanggan */
+    .customer-list {
+      max-height: 390px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      background: var(--bg-subtle);
+      margin-bottom: 16px;
+    }
+
+    .customer-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+      user-select: none;
+    }
+
+    .customer-item:hover {
+      background: #e2e8f0;
+    }
+
+    .customer-item.checked {
+      background: var(--primary-soft);
+    }
+
+    .customer-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .node-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #334155;
+      padding: 2px 8px;
+      border-radius: 6px;
+      min-width: 46px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .customer-name {
+      font-size: 0.87rem;
+      color: var(--text-main);
+    }
+
+    /* Tombol Hitung Utama */
+    .btn-primary {
+      width: 100%;
+      padding: 13px 18px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    /* Panel Kanan: Hasil Perhitungan */
+    .empty-state {
+      text-align: center;
+      padding: 64px 24px;
+      color: var(--text-muted);
+    }
+
+    .empty-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .empty-state h3 {
+      color: var(--text-main);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      font-size: 0.9rem;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .alert-error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    /* Ringkasan Kartu Statistik */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .stat-card.highlight {
+      background: var(--primary-soft);
+      border-color: #bfdbfe;
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .stat-card.highlight .stat-value {
+      color: var(--primary);
+    }
+
+    .stat-sub {
+      font-size: 0.74rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Visualisasi Alur Rute Tertutup */
+    .section-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .route-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 22px;
+    }
+
+    .route-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+    }
+
+    .route-chip.outlet {
+      background: var(--accent-soft);
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+
+    .route-arrow {
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* Tabel Rincian Jalur Persimpangan A* */
+    .table-wrapper {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg-subtle);
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .path-badge {
+      display: inline-block;
+      font-family: Consolas, monospace;
+      font-size: 0.78rem;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 2px 6px;
+      border-radius: 5px;
+      margin: 2px 2px 2px 0;
+    }
+
+    .path-badge.endpoint {
+      background: var(--primary-soft);
+      border-color: #93c5fd;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .main-container {
+        grid-template-columns: 360px 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .main-container {
+        grid-template-columns: 1fr;
+        margin-top: 16px;
+        padding: 0 14px 24px;
+      }
+      .customer-list {
+        max-height: 280px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .topbar h1 {
+        font-size: 1.05rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <h2>Antarmuka Script Python</h2>
-    <input type="text" id="inputTeks" placeholder="Masukkan input untuk Python...">
-    <button onclick="jalankanPython()">Jalankan Script</button>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>Optimasi Rute Orderan Laundry Kos Bu Suci</h1>
+        <p>Wilayah Kecamatan Sumbersari, Kabupaten Jember</p>
+      </div>
+      <span class="badge-algo">Kelompok 4</span>
+    </div>
+  </header>
 
-    <div id="kotak-hasil">Hasil eksekusi akan muncul di sini.</div>
+  <main class="main-container">
+    <section class="panel" aria-label="Panel Input Lokasi">
+      <div class="panel-header">
+        <h2>Pilih Lokasi Pelanggan</h2>
+        <span class="selected-counter" id="selectedCounter">0 dipilih</span>
+      </div>
+      <div class="panel-body">
+        <div class="outlet-box">
+          <span class="outlet-tag">N0</span>
+          <div class="outlet-text">
+            <small>TITIK BERANGKAT</small>
+            <span>Outlet Laundry Kos Bu Suci</span>
+          </div>
+        </div>
 
-    <script>
-        async function jalankanPython() {
-            const nilaiInput = document.getElementById("inputTeks").value;
-            const kotakHasil = document.getElementById("kotak-hasil");
-            
-            kotakHasil.innerText = "Sedang menjalankan script...";
+        <input
+          type="text"
+          id="searchInput"
+          class="search-box"
+          placeholder="Cari kode node..."
+          autocomplete="off"
+        />
 
-            // Mengirim data ke route /eksekusi di app.py
-            const respon = await fetch("/eksekusi", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ input_user: nilaiInput })
-            });
+        <div class="quick-actions">
+          <div>
+            <button type="button" class="btn-ghost" id="btnReset">Reset</button>
+          </div>
+        </div>
 
-            // Mengambil balasan dari Python dan menampilkannya
-            const data = await respon.json();
-            kotakHasil.innerText = data.hasil;
+        <div class="customer-list" id="customerList">
+          {% for c in customers %}
+          <label class="customer-item" data-search="{{ c.code | lower }} {{ c.nama | lower }}">
+            <input type="checkbox" name="locations" value="{{ c.code }}" />
+            <span class="node-pill">{{ c.code }}</span>
+            <span class="customer-name">{{ c.nama }}</span>
+          </label>
+          {% endfor %}
+        </div>
+
+        <div class="alert-error" id="errorBox"></div>
+
+        <button type="button" class="btn-primary" id="btnCalculate">
+          Hitung Rute Efisien
+        </button>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Panel Hasil Rute">
+      <div class="panel-header">
+        <h2>Hasil Rekomendasi Rute Efisien</h2>
+      </div>
+      <div class="panel-body">
+        <div class="empty-state" id="emptyState">
+          <h3>Belum Ada Rute</h3>
+        </div>
+
+        <div id="resultContainer" style="display: none;">
+          <div class="stats-grid">
+            <div class="stat-card highlight">
+              <div class="stat-label">Total Jarak Optimal</div>
+              <div class="stat-value" id="statOptimalKm">0 km</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Tanpa optimasi TSP</div>
+              <div class="stat-value" id="statNaiveKm">0 km</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Titik Pelanggan</div>
+              <div class="stat-value" id="statCustomers">0</div>
+            </div>
+          </div>
+
+          <div class="section-title">Urutan Kunjungan</div>
+          <div class="route-flow" id="routeFlow"></div>
+
+          <div class="section-title">Hasil Pencarian A*</div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sesi</th>
+                  <th>Asal → Tujuan</th>
+                  <th>Node Dilalui</th>
+                  <th>Jarak</th>
+                </tr>
+              </thead>
+              <tbody id="segmentsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const customerList = document.getElementById('customerList');
+    const searchInput = document.getElementById('searchInput');
+    const selectedCounter = document.getElementById('selectedCounter');
+    const btnCalculate = document.getElementById('btnCalculate');
+    const btnSample = document.getElementById('btnSample');
+    const btnReset = document.getElementById('btnReset');
+    const errorBox = document.getElementById('errorBox');
+    const emptyState = document.getElementById('emptyState');
+    const resultContainer = document.getElementById('resultContainer');
+
+    function updateSelectionUI() {
+      const checkboxes = customerList.querySelectorAll('input[type="checkbox"]');
+      let count = 0;
+      checkboxes.forEach((cb) => {
+        const label = cb.closest('.customer-item');
+        if (cb.checked) {
+          label.classList.add('checked');
+          count++;
+        } else {
+          label.classList.remove('checked');
         }
-    </script>
+      });
+      selectedCounter.textContent = `${count} dipilih`;
+    }
 
+    customerList.addEventListener('change', updateSelectionUI);
+
+    searchInput.addEventListener('input', (e) => {
+      const keyword = e.target.value.trim().toLowerCase();
+      customerList.querySelectorAll('.customer-item').forEach((item) => {
+        const text = item.getAttribute('data-search');
+        item.style.display = text.includes(keyword) ? 'flex' : 'none';
+      });
+    });
+
+    btnReset.addEventListener('click', () => {
+      customerList.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+        cb.checked = false;
+      });
+      updateSelectionUI();
+      errorBox.style.display = 'none';
+      resultContainer.style.display = 'none';
+      emptyState.style.display = 'block';
+    });
+
+    btnCalculate.addEventListener('click', async () => {
+      const selected = Array.from(
+        customerList.querySelectorAll('input[type="checkbox"]:checked')
+      ).map((cb) => cb.value);
+
+      errorBox.style.display = 'none';
+
+      if (selected.length === 0) {
+        errorBox.textContent = 'Silakan centang minimal 1 lokasi pelanggan.';
+        errorBox.style.display = 'block';
+        return;
+      }
+
+      btnCalculate.disabled = true;
+      btnCalculate.textContent = 'Menghitung Rute Optimal...';
+
+      try {
+        const response = await fetch('/api/hitung-rute', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ locations: selected }),
+        });
+
+        const payload = await response.json();
+        if (!response.ok || payload.status !== 'success') {
+          throw new Error(payload.message || 'Terjadi kesalahan saat menghitung rute.');
+        }
+
+        renderResult(payload.data);
+      } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.style.display = 'block';
+      } finally {
+        btnCalculate.disabled = false;
+        btnCalculate.textContent = 'Hitung Rute Efisien';
+      }
+    }); 
+    function renderResult(data) {
+      emptyState.style.display = 'none';
+      resultContainer.style.display = 'block';
+
+      document.getElementById('statOptimalKm').textContent = `${data.total_distance_km} km`;
+      document.getElementById('statNaiveKm').textContent = `${data.naive_distance_km} km`;
+      document.getElementById('statCustomers').textContent = `${data.customer_count} Lokasi`;
+
+      const routeFlow = document.getElementById('routeFlow');
+      routeFlow.innerHTML = '';
+      data.visit_sequence.forEach((stop, idx) => {
+        const chip = document.createElement('span');
+        chip.className = `route-chip ${stop.is_outlet ? 'outlet' : ''}`;
+        chip.textContent = `${stop.code} — ${stop.name}`;
+        routeFlow.appendChild(chip);
+
+        if (idx < data.visit_sequence.length - 1) {
+          const arrow = document.createElement('span');
+          arrow.className = 'route-arrow';
+          arrow.innerHTML = '→';
+          routeFlow.appendChild(arrow);
+        }
+      });
+
+      const segmentsBody = document.getElementById('segmentsBody');
+      segmentsBody.innerHTML = '';
+      data.segments.forEach((seg) => {
+        const tr = document.createElement('tr');
+        const pathHtml = seg.path_nodes
+          .map((node, i) => {
+            const isEnd = i === 0 || i === seg.path_nodes.length - 1;
+            return `<span class="path-badge ${isEnd ? 'endpoint' : ''}">${node}</span>`;
+          })
+          .join(' → ');
+
+        tr.innerHTML = `
+          <td><strong>${seg.step}</strong></td>
+          <td>
+            <strong>${seg.from_code}</strong> → <strong>${seg.to_code}</strong><br />
+            <small style="color: var(--text-muted);">${seg.to_name}</small>
+          </td>
+          <td>${pathHtml}</td>
+          <td style="white-space: nowrap;"><strong>${seg.distance_km} km</strong></td>
+        `;
+        segmentsBody.appendChild(tr);
+      });
+    }
+  </script>
 </body>
 </html>
