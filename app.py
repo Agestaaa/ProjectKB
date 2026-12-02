@@ -11,7 +11,6 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CSV_FILENAME = "graf_rute_laundry_sumbersari.csv"
 OUTLET_NODE = "N0"
 
-
 def resolve_csv_path(filename: str) -> str:
     """Mencari file CSV di folder utama proyek atau di dalam subfolder data/."""
     candidates = [
@@ -24,7 +23,6 @@ def resolve_csv_path(filename: str) -> str:
     raise FileNotFoundError(
         f"File '{filename}' tidak ditemukan di folder proyek maupun subfolder 'data/'."
     )
-
 
 def classify_node(code: str) -> str:
     """Mengklasifikasikan tipe node berdasarkan kode (N0, N1-N81, N82-N111)."""
@@ -86,7 +84,7 @@ def load_graph_from_csv(filename: str = CSV_FILENAME):
     if min_edge_weight == float("inf"):
         min_edge_weight = 0.08
 
-    # Precompute jumlah langkah (hop) antar node dengan BFS untuk nilai heuristik h(n)
+    #nilai heuristik
     bfs_hops = {}
     for start_node in graph:
         hops = {start_node: 0}
@@ -101,21 +99,15 @@ def load_graph_from_csv(filename: str = CSV_FILENAME):
 
     return node_info, graph, bfs_hops, min_edge_weight
 
-
-# Muat dataset graf Sumbersari saat server dijalankan
+#load dataset
 NODE_INFO, GRAPH, BFS_HOPS, MIN_EDGE_WEIGHT = load_graph_from_csv()
 
-
 def heuristic(node_a: str, node_b: str) -> float:
-    """
-    Menghitung nilai heuristik h(n) berbasis BFS (admissible):
-    h(n) = jarak_terpendek_antar_node * jumlah_node_yang_dilalui_ketujuan
-    """
+    """Menghitung nilai heuristik h(n) berbasis BFS."""
     if node_a == node_b:
         return 0.0
     hops = BFS_HOPS.get(node_a, {}).get(node_b, 0)
     return hops * MIN_EDGE_WEIGHT
-
 
 def astar_shortest_path(start: str, goal: str) -> dict:
     """Mencari jalur terpendek menggunakan algoritma A* dengan f(n) = g(n) + h(n)."""
@@ -175,9 +167,7 @@ def astar_shortest_path(start: str, goal: str) -> dict:
         "trace": trace,
     }
 
-
 def solve_tsp_with_astar(selected_customers: list[str]) -> dict:
-    """Mengombinasikan matriks jarak hasil A* dengan TSP untuk rute tertutup."""
     customers = list(dict.fromkeys(selected_customers))
     points = [OUTLET_NODE] + customers
 
@@ -231,15 +221,36 @@ def solve_tsp_with_astar(selected_customers: list[str]) -> dict:
     final_stops = [OUTLET_NODE] + best_order + [OUTLET_NODE]
     segments = []
     total_nodes_expanded = 0
+    intersection_map = {}
 
     for i in range(len(final_stops) - 1):
         u = final_stops[i]
         v = final_stops[i + 1]
+        step_num = i + 1
         astar_res = astar_matrix[u][v]
         total_nodes_expanded += astar_res["nodes_expanded"]
 
+        path_details = []
+        for code in astar_res["path"]:
+            info = NODE_INFO[code]
+            path_details.append({
+                "code": code,
+                "name": info["nama"],
+                "tipe": info["tipe"],
+            })
+            #mengupulkan node persimpangan yang dilalui rute
+            if info["tipe"] == "persimpangan":
+                if code not in intersection_map:
+                    intersection_map[code] = {
+                        "code": code,
+                        "name": info["nama"],
+                        "sessions": [],
+                    }
+                if step_num not in intersection_map[code]["sessions"]:
+                    intersection_map[code]["sessions"].append(step_num)
+
         segments.append({
-            "step": i + 1,
+            "step": step_num,
             "from_code": u,
             "from_name": NODE_INFO[u]["nama"],
             "to_code": v,
@@ -250,6 +261,7 @@ def solve_tsp_with_astar(selected_customers: list[str]) -> dict:
             "f_final": round(astar_res["distance"], 3),
             "nodes_expanded": astar_res["nodes_expanded"],
             "path_nodes": astar_res["path"],
+            "path_details": path_details,
             "astar_trace": astar_res["trace"],
         })
 
@@ -263,6 +275,7 @@ def solve_tsp_with_astar(selected_customers: list[str]) -> dict:
             for code in final_stops
         ],
         "segments": segments,
+        "passed_intersections": list(intersection_map.values()),
         "total_distance_km": round(best_distance, 3),
         "naive_distance_km": round(naive_distance, 3),
         "saved_distance_km": round(saved_km, 3),
@@ -271,7 +284,6 @@ def solve_tsp_with_astar(selected_customers: list[str]) -> dict:
         "total_nodes_expanded": total_nodes_expanded,
         "method_used": "A* + Exact TSP" if len(customers) <= 8 else "A* + TSP (Nearest Neighbor & 2-Opt)",
     }
-
 
 def get_customer_list():
     customers = [
@@ -282,7 +294,6 @@ def get_customer_list():
     customers.sort(key=lambda item: int(item["code"][1:]) if item["code"][1:].isdigit() else item["code"])
     return customers
 
-
 @app.route("/", methods=["GET"])
 def index():
     return render_template(
@@ -290,7 +301,6 @@ def index():
         outlet=NODE_INFO[OUTLET_NODE],
         customers=get_customer_list(),
     )
-
 
 @app.route("/api/hitung-rute", methods=["POST"])
 def hitung_rute():
@@ -311,7 +321,6 @@ def hitung_rute():
         return jsonify({"status": "success", "data": result})
     except ValueError as err:
         return jsonify({"status": "error", "message": str(err)}), 400
-
 
 if __name__ == "__main__":
     app.run(debug=True)
