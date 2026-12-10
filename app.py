@@ -8,7 +8,7 @@ from flask import Flask, jsonify, render_template, request
 app = Flask(__name__)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-CSV_FILENAME = "graf_rute_laundry_sumbersari.csv"
+CSV_FILENAME = "graf_rute_laundry_sumbersari_final.csv"
 OUTLET_NODE = "N0"
 
 def resolve_csv_path(filename: str) -> str:
@@ -31,7 +31,8 @@ def classify_node(code: str) -> str:
         return "outlet"
     if upper.startswith("N") and upper[1:].isdigit():
         num = int(upper[1:])
-        return "pelanggan" if num >= 82 else "persimpangan"
+        # return "pelanggan" if num >= 82 else "persimpangan"
+        return "pelanggan" if num >= 14 else "persimpangan"
     return "persimpangan"
 
 

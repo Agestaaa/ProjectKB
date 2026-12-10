@@ -1,0 +1,55 @@
+node,nama_node,tetangga_node,jarak_node
+N0,Kos Kosan Bu Sus (Outlet),N3,0.85
+N0,Kos Kosan Bu Sus (Outlet),N14,1.4
+N1,Bundaran Mastrip,N14,1.5
+N1,Bundaran Mastrip,N15,0.29
+N2,Bundaran DPRD,N15,1.3
+N2,Bundaran DPRD,N16,0.9
+N2,Bundaran DPRD,N19,0.7
+N3,Bundaran Bangka,N0,0.85
+N3,Bundaran Bangka,N4,0.18
+N3,Bundaran Bangka,N6,0.3
+N3,Bundaran Bangka,N13,0.9
+N3,Bundaran Bangka,N16,0.5
+N4,Pertigaan Jawa-Riau-Karimata,N3,0.18
+N4,Pertigaan Jawa-Riau-Karimata,N7,0.5
+N4,Pertigaan Jawa-Riau-Karimata,N17,0.21
+N5,Perempatan JETOS,N8,1.3
+N5,Perempatan JETOS,N11,0.45
+N5,Perempatan JETOS,N12,0.5
+N5,Perempatan JETOS,N17,0.4
+N6,Simpang Jl. Halmahera,N3,0.3
+N6,Simpang Jl. Halmahera,N7,0.26
+N7,Simpang Karimata-Semeru,N4,0.5
+N7,Simpang Karimata-Semeru,N6,0.26
+N7,Simpang Karimata-Semeru,N10,0.95
+N7,Simpang Karimata-Semeru,N18,0.6
+N8,Simpang Semeru-Tidar,N5,1.3
+N8,Simpang Semeru-Tidar,N18,0.9
+N9,Simpang Sumatra-Panjaitan,N10,1.4
+N9,Simpang Sumatra-Panjaitan,N19,0.9
+N10,Pertigaan Panjaitan-Karimata,N7,0.95
+N10,Pertigaan Panjaitan-Karimata,N9,1.4
+N11,Simpang Jl. Kaliurang,N5,0.45
+N11,Simpang Jl. Kaliurang,N20,0.19
+N12,Simpang Mastrip - Mastrip 5,N5,0.5
+N12,Simpang Mastrip - Mastrip 5,N13,0.35
+N12,Simpang Mastrip - Mastrip 5,N14,0.27
+N12,Simpang Mastrip - Mastrip 5,N20,0.14
+N13,Simpang Perumahan Mastrip (Tembus Bangka),N3,0.9
+N13,Simpang Perumahan Mastrip (Tembus Bangka),N12,0.35
+N14,Kos Pak Sep (Jl. Mastrip),N0,1.4
+N14,Kos Pak Sep (Jl. Mastrip),N1,1.5
+N14,Kos Pak Sep (Jl. Mastrip),N12,0.27
+N15,Kos Pak Eko (Jl. Kalimantan),N1,0.29
+N15,Kos Pak Eko (Jl. Kalimantan),N2,1.3
+N16,Kos Jl. Jawa,N2,0.9
+N16,Kos Jl. Jawa,N3,0.5
+N17,Puri Kanjeng Mami Kost (Jl. Riau),N4,0.21
+N17,Puri Kanjeng Mami Kost (Jl. Riau),N5,0.4
+N18,Kos Putri Ayu (Jl. Semeru),N7,0.6
+N18,Kos Putri Ayu (Jl. Semeru),N8,0.9
+N19,Kos Bu Grendi (Jl. Sumatra),N2,0.7
+N19,Kos Bu Grendi (Jl. Sumatra),N9,0.9
+N20,Kos Pak Roto (Jl. Mastrip 5),N11,0.19
+N20,Kos Pak Roto (Jl. Mastrip 5),N12,0.14
